@@ -1,0 +1,175 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "CUBRID page-buffer seminar architecture",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "output": "how-it-works.html",
+    "repository": {
+      "url": "https://github.com/vimkim/my-cubrid-page-buffer-seminar.git",
+      "provider": "github",
+      "revision": "83462868664feee0d2a79d71ea644a7a09331f91"
+    },
+    "legend": {
+      "entries": {
+        "external": { "label": "Pinned evidence" },
+        "frontend": { "label": "Seminar & script" },
+        "backend": { "label": "Guide & demos" },
+        "security": { "label": "Validation gates" },
+        "database": { "label": "Manifests" }
+      }
+    }
+  },
+  "layout": { "mode": "grid" },
+  "components": [
+    {
+      "id": "evidence",
+      "type": "external",
+      "icon": "database",
+      "label": "Evidence Snapshots",
+      "sublabel": "318 files · CUBRID f799e05",
+      "row": 0,
+      "col": 0,
+      "sources": [
+        { "path": "evidence/my-cubrid-docs" },
+        { "path": "source-inventory.md", "line": 1, "end_line": 20 }
+      ]
+    },
+    {
+      "id": "registry",
+      "type": "database",
+      "icon": "security",
+      "label": "Uncertainty Registry",
+      "sublabel": "mutable claim status",
+      "row": 2,
+      "col": 0,
+      "sources": [
+        { "path": "unresolved-or-version-sensitive-findings.md", "line": 1, "end_line": 20 }
+      ]
+    },
+    {
+      "id": "manifests",
+      "type": "database",
+      "icon": "doc",
+      "label": "Route Manifests",
+      "sublabel": "78 pairs + 12 ch. route",
+      "row": 1,
+      "col": 0,
+      "sources": [
+        { "path": "teaching-pages.json", "line": 1, "end_line": 20 },
+        { "path": "session-3-route.json", "line": 1, "end_line": 67 }
+      ]
+    },
+    {
+      "id": "site",
+      "type": "frontend",
+      "icon": "globe",
+      "label": "Bilingual Seminar",
+      "sublabel": "index.html · ko/ · en/",
+      "row": 0,
+      "col": 1,
+      "sources": [
+        { "path": "index.html", "line": 1, "end_line": 39 },
+        { "path": "ko/index.html", "line": 1, "end_line": 53 },
+        { "path": "en/index.html", "line": 1, "end_line": 53 }
+      ]
+    },
+    {
+      "id": "script",
+      "type": "frontend",
+      "icon": "edit",
+      "label": "Session 3 Script",
+      "sublabel": "ch. 03-07 · 126 screens",
+      "row": 1,
+      "col": 1,
+      "sources": [
+        { "path": "my-presentation-script-session-3-03-07.html", "line": 1, "end_line": 40 }
+      ]
+    },
+    {
+      "id": "guide",
+      "type": "backend",
+      "icon": "doc",
+      "label": "Maintainer Guide",
+      "sublabel": "learning · playbooks · adv",
+      "row": 2,
+      "col": 1,
+      "sources": [
+        { "path": "page-buffer-teaching-material.md", "line": 1, "end_line": 76 }
+      ]
+    },
+    {
+      "id": "copyparty",
+      "type": "backend",
+      "icon": "server",
+      "label": "Copyparty Server",
+      "sublabel": "just serve · port 3935",
+      "row": 0,
+      "col": 2,
+      "sources": [
+        { "path": "justfile", "line": 3, "end_line": 33 }
+      ]
+    },
+    {
+      "id": "validators",
+      "type": "security",
+      "icon": "security",
+      "label": "Site & Guide Checks",
+      "sublabel": "check-*.mjs + 35 tests",
+      "row": 1,
+      "col": 2,
+      "sources": [
+        { "path": "scripts/check-bilingual-teaching-site.mjs", "line": 1, "end_line": 35 },
+        { "path": "scripts/check-maintainer-guide.mjs", "line": 1, "end_line": 52 }
+      ]
+    },
+    {
+      "id": "demos",
+      "type": "backend",
+      "icon": "terminal",
+      "label": "Live LRU Demos",
+      "sublabel": "demos/lru-topology.sh",
+      "row": 2,
+      "col": 2,
+      "sources": [
+        { "path": "justfile", "line": 35, "end_line": 77 },
+        { "path": "demos/lru-topology.sh", "line": 1, "end_line": 8 }
+      ]
+    }
+  ],
+  "boundaries": [
+    { "kind": "security-group", "label": "Evidence & manifests", "wraps": ["evidence", "registry", "manifests"] },
+    { "kind": "region", "label": "Authored products", "wraps": ["site", "script", "guide"] },
+    { "kind": "region", "label": "Serve, verify & demo", "wraps": ["copyparty", "validators", "demos"] }
+  ],
+  "connections": [
+    { "id": "ev-to-site", "from": "evidence", "to": "site", "label": "pinned claims", "variant": "emphasis" },
+    { "id": "reg-to-guide", "from": "registry", "to": "guide", "label": "evidence labels", "variant": "dashed" },
+    { "id": "man-to-site", "from": "manifests", "to": "site", "label": "78 EN/KO pairs", "variant": "emphasis" },
+    { "id": "man-to-script", "from": "manifests", "to": "script", "label": "ch. 03-07 order", "variant": "default" },
+    { "id": "site-to-serve", "from": "site", "to": "copyparty", "label": "static HTML + SVG", "variant": "emphasis" },
+    { "id": "serve-to-val", "from": "copyparty", "to": "validators", "label": "127.0.0.1:3935", "variant": "emphasis" },
+    { "id": "guide-to-val", "from": "guide", "to": "validators", "label": "Markdown audit", "variant": "default" },
+    { "id": "script-to-val", "from": "script", "to": "validators", "label": "DOM & anchors", "variant": "dashed" },
+    { "id": "guide-to-demo", "from": "guide", "to": "demos", "label": "Volmap + CSQL", "variant": "dashed" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Pinned Source Baseline",
+      "items": [
+        "CUBRID f799e05d77d5300c6ea5753b4a6cc7caee6d8912 and PostgreSQL fd2b8985",
+        "Extracted from my-cubrid-docs with 318 digest-tracked snapshot files"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Open Human-Review Gate",
+      "items": [
+        "teaching-pages.json keeps review.state=pending for Korean naturalness",
+        "Automated checks validate links, DOM, and Markdown via Copyparty"
+      ]
+    }
+  ]
+}
